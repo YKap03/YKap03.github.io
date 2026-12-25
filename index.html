@@ -24,6 +24,7 @@ main{position:relative}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>{const f=()=>{const w=innerWidth,h=innerHeight;document.documentElement.classList.toggle('phone',Math.min(w,h)<=520||(w<821&&w<h))};f();addEventListener('resize',f)}</script>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -48,7 +49,7 @@ header{background:linear-gradient(var(--g) 72%,transparent)}
 #hero{height:100svh;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:0 clamp(16px,3vw,40px) clamp(18px,3.4vh,34px)}
 .plate{background:var(--g);padding:16px 20px;border:2px solid var(--ink)}
 #hero .plate{font-size:clamp(1.15rem,1rem + .7vw,1.6rem);line-height:1.28;font-weight:600;max-width:31ch;letter-spacing:-.01em}
-@media(hover:none){#hint span{display:none}}
+#hero{touch-action:pan-y}#grab{position:fixed;left:0;top:0;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;cursor:grab;touch-action:none;z-index:5;visibility:hidden}#grab.on{cursor:grabbing}
 #hint{font-weight:500;max-width:24ch;text-align:right;background:var(--g);padding:6px 10px;transition:opacity .3s}
 .nogl h1{position:static;clip-path:none;width:auto;height:auto;font:400 18vw/.85 Wide}
 @media(max-aspect-ratio:1){#hero{flex-direction:column;align-items:stretch;justify-content:flex-end}#hint{order:-1;text-align:left;align-self:flex-start;padding:4px 0}}
@@ -56,7 +57,8 @@ header{background:linear-gradient(var(--g) 72%,transparent)}
 <section id="hero">
   <h1 class="vh">Yash Kapoor</h1>
   <p class="plate">I build partnerships at Zebra Technologies, and the AI tools behind them.</p>
-  <p id="hint">The ball finds the low point. <span>Move around to change it.</span></p>
+  <p id="hint">Grab the ball, or push the hills around.</p>
+  <b id="grab" aria-hidden="true"></b>
 </section>
 
 <style>
@@ -75,7 +77,7 @@ header{background:linear-gradient(var(--g) 72%,transparent)}
 
 <style>
 #work{height:460svh}
-#work>div{position:sticky;top:0;height:100svh;overflow:clip;perspective:1100px;perspective-origin:50% 40%}
+#work>div{position:sticky;top:0;height:100svh;overflow:clip}#cards{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 40%}
 #big{position:absolute;left:0;right:0;top:12svh;text-align:center;font-size:min(24vw,46svh);line-height:.8;transform-origin:50% 0;user-select:none}
 .card{position:absolute;left:50%;top:53%;width:min(1080px,92vw);height:min(600px,72svh);translate:-50% -50%;background:var(--card);color:var(--cink);border:2px solid var(--cink);display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);visibility:hidden}
 .mock{border-right:2px solid var(--cink);padding:22px;display:flex;flex-direction:column;gap:14px;overflow:hidden;position:relative}
@@ -102,7 +104,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--cink)}#plot{width:10
 <section id="work" aria-label="Work"><div>
   <div id="big" class="wide" aria-hidden="true">WORK</div>
 
-  <article class="card"><div class="mock"><p class="tag">Mock-up. Fictional companies.</p><div class="chips" id="cos"></div><div id="brief" aria-live="polite"></div></div>
+  <div id="cards"><article class="card"><div class="mock"><p class="tag">Mock-up. Fictional companies.</p><div class="chips" id="cos"></div><div id="brief" aria-live="polite"></div></div>
     <div class="about"><p class="nm">ZEUS</p><h3>Partner research that takes minutes, not half an hour.</h3><p>The answers used to be split between Salesforce and market data. I built an AI agent that pulls both into one brief for any partner we work with.</p><p class=more>It gave the team one place to look before a partner conversation.</p><dl class="role"><dt>My part</dt><dd>Scoped it, built it on Google Cloud, ran the pilot with the partner team.</dd></dl></div></article>
 
   <article class="card"><div class="mock"><p class="tag">Working mock-up. Made-up numbers. Drag the sliders.</p><svg id="plot" aria-hidden="true"></svg><label class="sl">Price per unit<input type="range" id="s1" min="5" max="60" value="22"><output id="o1"></output></label><label class="sl">Units we expect<input type="range" id="s2" min="100" max="3000" step="50" value="800"><output id="o2"></output></label><label class="sl">Cost to build<input type="range" id="s3" min="10" max="120" value="48"><output id="o3"></output></label><p id="verdict" aria-live="polite"></p></div>
@@ -115,7 +117,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--cink)}#plot{width:10
     <div class="about"><p class="nm">ShelfReady</p><h3>AI that spots what a store shelf is missing.</h3><p>Empty shelves and wrong price tags cost stores sales. ShelfReady finds both on a handheld device, right inside Salesforce.</p><p class=more>The AI runs on the device itself. I built the business case, including options for stores that don't own Zebra hardware.</p><dl class="role"><dt>My part</dt><dd>One of two people leading the launch: pricing, ROI model, sales training and customer calls.</dd></dl></div></article>
 
   <article class="card"><div class="mock"><p class="tag">Each block is about an hour of work.</p><div id="hrs" aria-hidden="true"></div><div class="act"><button class="go" id="auto" type="button">Automate it</button><p id="hres" aria-live="polite">100+ hours, by hand</p></div></div>
-    <div class="about"><p class="nm">The intern project</p><h3>100+ hours of reporting, down to minutes.</h3><p>My first summer at Zebra, I automated a product life-cycle report the team was doing by hand.</p><p class=more>I also led my team to first place in the company's innovation competition, and presented to senior leaders every week.</p><dl class="role"><dt>My part</dt><dd>Wrote the Python, led the team.</dd></dl></div></article>
+    <div class="about"><p class="nm">The intern project</p><h3>100+ hours of reporting, down to minutes.</h3><p>My first summer at Zebra, I automated a product life-cycle report the team was doing by hand.</p><p class=more>I also led my team to first place in the company's innovation competition, and presented to senior leaders every week.</p><dl class="role"><dt>My part</dt><dd>Wrote the Python, led the team.</dd></dl></div></article></div>
 
   <div id="idx"></div>
 </div></section>
@@ -148,19 +150,33 @@ input[type=range]{width:100%;height:32px;accent-color:var(--cink)}#plot{width:10
 </section>
 
 <style>
-#play{height:330svh}#play>div{position:sticky;top:0;height:100svh;overflow:clip;perspective:1300px;perspective-origin:50% 42%}
+#play{height:330svh}#swipe{display:none}#play>div{position:sticky;top:0;height:100svh;overflow:clip;perspective:1300px;perspective-origin:50% 42%}
 #pw{position:absolute;left:0;right:0;top:13svh;display:flex;justify-content:center;font-size:min(29vw,54svh);line-height:.78;z-index:50;user-select:none}#pw{gap:.015em}#pw span{display:block}
 .hob{position:absolute;left:50%;top:54%;width:var(--w);height:calc(var(--w)*1.28);margin:calc(var(--w)*-.64) 0 0 calc(var(--w)*-.5);border:2px solid var(--ink);background:var(--card);overflow:hidden}.hob svg{width:100%;height:100%;display:block}
 #cap{position:absolute;z-index:200;left:clamp(16px,3vw,40px);bottom:clamp(18px,4vh,40px);background:var(--g);border:2px solid var(--ink);padding:18px 22px;width:min(23rem,calc(100vw - 32px));min-height:9.2rem}#cap h2{font-size:clamp(1.7rem,2.7vw,2.5rem);line-height:1;margin-bottom:10px}#cap p{font-size:1.14rem;line-height:1.42}
 @media(max-aspect-ratio:1){#pw{top:11svh}.hob{top:47%}#cap{min-height:8rem}}
 </style>
-<section id="play" aria-label="Play"><div><div id="pw" class="wide" aria-hidden="true"><span>P</span><span>L</span><span>A</span><span>Y</span></div><div id="ring" aria-hidden="true"></div><div id="cap"><h2></h2><p></p></div>
+<section id="play" aria-label="Play"><div><div id="pw" class="wide" aria-hidden="true"><span>P</span><span>L</span><span>A</span><span>Y</span></div><div id="ring" aria-hidden="true"></div><div id="swipe" tabindex="-1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="cap"><h2></h2><p></p></div>
 <ul class="vh"><li>Golf: thirteen handicap.</li><li>Cooking, mostly Italian</li><li>Soccer: winger</li><li>Skiing: double blacks.</li><li>Captain of the team that won Stony Brook's cardboard boat race three years in a row.</li></ul></div></section>
 
 <style>
 #hello{height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:0 clamp(16px,3vw,40px) clamp(24px,6vh,60px);gap:20px}
 #made{background:var(--g);padding:4px 8px 4px 0;font-weight:500;max-width:48ch}#hello h2{font-size:clamp(3.4rem,13vw,13rem);padding-bottom:.1em}
 #hello .plate{display:flex;flex-wrap:wrap;gap:4px 28px;font-weight:600;font-size:1.15rem;align-items:center}#hello .plate a{padding:8px 0}
+</style>
+
+<style>
+/* Phones: nothing hijacks the scroll. Work is a swipeable row, Play spins under your thumb. */
+.phone #gl{height:100lvh}
+.phone #work{height:auto}.phone #work>div{position:relative;height:auto;overflow:clip;display:flex;flex-direction:column;padding:84px 0 56px}
+.phone #big{position:static;font-size:min(24vw,46svh);transform:none!important;margin-bottom:18px}
+.phone #idx{position:static;order:1;opacity:1!important;justify-content:safe center;overflow-x:auto;scrollbar-width:none;padding:0 5vw;margin-bottom:14px}.phone #idx button{flex:none;padding:0 11px;font-size:.95rem}
+.phone #cards{position:static;order:2;perspective:none;display:flex;align-items:stretch;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:0 5vw;scroll-padding:0 5vw;scrollbar-width:none}.phone #cards::-webkit-scrollbar,.phone #idx::-webkit-scrollbar,.phone #swipe::-webkit-scrollbar{display:none}
+.phone .card{position:relative;left:auto;top:auto;translate:none;transform:none!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;flex:0 0 min(88vw,430px);width:min(88vw,430px);height:auto;display:flex;flex-direction:column;scroll-snap-align:center;scroll-snap-stop:always}
+.phone .mock{border-right:0;border-bottom:2px solid var(--cink);padding:16px;gap:12px;overflow:visible;flex:none;height:390px}.phone .mock .tag{font-size:.86rem;line-height:1.25}
+.phone .about{padding:18px 16px 20px;gap:10px;flex:1}.phone .about h3{font-size:1.34rem}.phone .about p{font-size:1.02rem;line-height:1.42}.phone .about .more{display:block}.phone .about .role{padding-top:10px;font-size:.98rem}
+.phone .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.phone .chips button{padding:4px 6px;font-size:.88rem;line-height:1.15}.phone .sl{grid-template-columns:7.2em minmax(0,1fr) 3.6em;gap:8px;font-size:.98rem}.phone input[type=range]{height:34px;touch-action:pan-y}.phone #plot{min-height:70px}.phone #verdict{font-size:1.1rem}.phone #brief div{padding:7px 0;font-size:.95rem;line-height:1.32}.phone #shelf.done i.x::after{font-size:.62rem}.phone .diff div{padding:5px 6px;font-size:.93rem}
+.phone #play{height:100svh}.phone #play>div{position:relative}.phone #swipe{position:absolute;inset:0;z-index:180;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}.phone #swipe i{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}.phone .hob{will-change:transform}.phone #cap{pointer-events:none}
 </style>
 <section id="hello"><h2>Say hello.</h2><p class="plate"><a href="mailto:Yash@kapoors.org">Yash@kapoors.org</a><a href="https://www.linkedin.com/in/yashkapoor1" target="_blank" rel="noopener">LinkedIn</a><a href="resume.html">Resume</a><span>New York</span></p><p id="made">Made with AI. I set the direction, gave the notes and made the calls. Claude wrote the code.</p></section>
 </main>
@@ -226,10 +242,11 @@ const ART=[()=>{let d='';for(let i=1;i<12;i++)d+=`<ellipse cx="${112-i*2}" cy="$
 const NP=5;$('#ring').innerHTML=Array.from({length:NP},(_,i)=>{const h=i%5;return `<div class="hob" ${i>4?'style="filter:invert(1) hue-rotate(180deg)"':''}><svg viewBox="0 0 200 256" preserveAspectRatio="xMidYMid slice">${ART[h]()}</svg></div>`}).join('');
 const hobs=[...document.querySelectorAll('.hob')],pw=[...$('#pw').children],ct=$('#cap h2'),cp=$('#cap p');let shown=-2;
 /* the ring rests with a poster in front, except at the start, where the word gets the stage */
-function orbit(s){const tall=innerWidth<innerHeight,w=tall?Math.min(innerWidth*.44,innerHeight*.25):Math.min(innerHeight*.37,innerWidth*.23),Rx=tall?innerWidth*.6:Math.min(innerWidth*.4,860),rise=(1-ss(0,.12,s))*innerHeight*.62,Rz=tall?420:640;$('#play').style.setProperty('--w',(Math.round(w/2)*2)+'px');
-const i=s<.1?-.5+s/.1*.5*0:clamp((s-.1)/.19,0,4),f=Math.floor(i),pos=s<.1?-.5+ss(0,.1,s)*.5:f+ss(.25,.85,i-f),n=s<.06?-1:clamp(Math.round(pos),0,4);
-if(n!==shown){shown=n;ct.textContent=n<0?'Decent company, too.':HOB[n][0];cp.textContent=n<0?'What I do when nobody is paying me.':HOB[n][1]}
-hobs.forEach((h,k)=>{const a=(k-pos)/NP*Math.PI*2,x=Math.sin(a)*Rx,c=Math.cos(a),z=c*Rz-Rz*.72;h.style.transform=`translate3d(${x.toFixed(1)}px,${(c*innerHeight*.13-(1-c)*innerHeight*.03+rise*(1+k*.12)).toFixed(1)}px,${z.toFixed(1)}px) rotateY(${(Math.sin(a)*-34).toFixed(2)}deg) rotateZ(${(Math.sin(a*2+k)*2).toFixed(2)}deg)`;h.style.zIndex=c>.12?100+Math.round(c*50):Math.round(20+c*20)});
+const swipe=$('#swipe');let seenAt=null;
+function orbit(s,ph){const key=s+'|'+ph+'|'+innerWidth;if(key===seenAt)return;seenAt=key;const IH=ph?swipe.clientHeight:innerHeight,tall=innerWidth<innerHeight,w=tall?Math.min(innerWidth*.5,IH*.29):Math.min(IH*.37,innerWidth*.23),Rx=tall?innerWidth*.66:Math.min(innerWidth*.4,860),Rz=tall?420:640;$('#play').style.setProperty('--w',(Math.round(w/2)*2)+'px');
+let pos,n,rise;if(ph){pos=s<1?-.5+s*.5:s-1;n=clamp(Math.round(s)-1,-1,4);rise=(1-ss(0,1,s))*IH*.3}else{const i=clamp((s-.1)/.19,0,4),f=Math.floor(i);pos=s<.1?-.5+ss(0,.1,s)*.5:f+ss(.25,.85,i-f);n=s<.06?-1:clamp(Math.round(pos),0,4);rise=(1-ss(0,.12,s))*IH*.62}
+if(n!==shown){shown=n;ct.textContent=n<0?'Decent company, too.':HOB[n][0];cp.textContent=n<0?ph?'What I do when nobody is paying me. Swipe to spin.':'What I do when nobody is paying me.':HOB[n][1]}
+hobs.forEach((h,k)=>{const a=(k-pos)/NP*Math.PI*2,x=Math.sin(a)*Rx,c=Math.cos(a),z=c*Rz-Rz*.72;h.style.transform=`translate3d(${x.toFixed(1)}px,${(c*IH*.13-(1-c)*IH*.03+rise*(1+k*.12)).toFixed(1)}px,${z.toFixed(1)}px) rotateY(${(Math.sin(a)*-34).toFixed(2)}deg) rotateZ(${(Math.sin(a*2+k)*2).toFixed(2)}deg)`;h.style.zIndex=c>.12?100+Math.round(c*50):Math.round(20+c*20)});
 if(!still)pw.forEach((l,k)=>{l.style.transform=`translate3d(0,${(Math.sin(pos*1.5+k*.9)*1.8).toFixed(2)}vh,0) rotate(${(Math.sin(pos*1.2+k*1.3)*2).toFixed(2)}deg)`})}
 
 /* ---------- the green ---------- */
@@ -242,14 +259,18 @@ const H=`uniform float T,lift,na,nh;uniform vec3 cur;uniform vec4 nm;uniform vec
 float sf(vec2 u){vec2 R=vec2(512.,320.);u=u*R-.5;vec2 i=floor(u),f=u-i,g=1.-f;vec2 a=g*g*g/6.,b=2./3.-f*f*(2.-f)*.5,c=2./3.-g*g*(2.-g)*.5,d=f*f*f/6.,A=a+b,B=c+d,x=(i-.5+b/A)/R,y=(i+1.5+d/B)/R;
 return A.y*(A.x*texture(soft,vec2(x.x,x.y)).r+B.x*texture(soft,vec2(y.x,x.y)).r)+B.y*(A.x*texture(soft,vec2(x.x,y.y)).r+B.x*texture(soft,vec2(y.x,y.y)).r);}
 float hf(vec2 p){float h=.62*sin(.34*p.x+.9*sin(.19*p.y+T*.05)+T*.07)*cos(.29*p.y-T*.06)+.4*sin(.52*p.x-.41*p.y+1.3+T*.08)+.17*sin(.95*p.y+.5*p.x-T*.09);
-vec2 u=(p-nm.xy)/nm.zw+.5;if(u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.)h+=nh*na*sf(u);
+vec2 u=(p-nm.xy)/nm.zw+.5;if(na>0.&&u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.)h+=nh*na*LOOK(u);
 vec2 d=p-cup.xy;h*=1.-.9*min(cup.z,1.)*exp(-dot(d,d)*.1);d=p-cur.xy;h+=cur.z*exp(-dot(d,d)*.16);d=p-cup.xy;h-=cup.z*exp(-dot(d,d)*.09);return h*lift;}`;
 const mk=(v,f)=>{const p=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const o=gl.createShader(t);gl.shaderSource(o,'#version 300 es\nprecision highp float;'+s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));gl.attachShader(p,o)}gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);const u={};for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){const n=gl.getActiveUniform(p,i).name;u[n]=gl.getUniformLocation(p,n)}return {p,u}};
 const CAM=`uniform vec3 eye,up,dir;uniform vec2 pj;vec4 proj(vec3 q){vec3 d=q-eye;float z=dot(d,dir);return vec4(d.x*pj.x,dot(d,up)*pj.y,z*1.0013-.2,z);}`;
-let tx,G,B,N=0,blur=null;const BW=512,BH=320;
+const PH=()=>R.classList.contains('phone');let tx,G,B,N=0,blur=null;const BW=512,BH=320;
 if(gl){
-G=mk(`in vec2 a;uniform float oz;out vec2 p;${H}${CAM}void main(){float k=mix(1.,3.,smoothstep(20.,-70.,a.y));p=vec2(a.x*k,a.y+oz);gl_Position=proj(vec3(p.x,hf(p),p.y));}`,
-`in vec2 p;out vec4 o;uniform vec3 g,ik,eye;uniform vec4 ball;uniform float grid,sweep,px;${H}
+G=mk(`in vec2 a;uniform float oz;out vec2 p;
+#define LOOK(u) texture(soft,u).r
+${H}${CAM}void main(){float k=mix(1.,3.,smoothstep(20.,-70.,a.y));p=vec2(a.x*k,a.y+oz);gl_Position=proj(vec3(p.x,hf(p),p.y));}`,
+`in vec2 p;out vec4 o;uniform vec3 g,ik,eye;uniform vec4 ball;uniform float grid,sweep,px;
+#define LOOK(u) sf(u)
+${H}
 float ln(float v,float w){float f=fwidth(v);return (1.-smoothstep(w-.6,w+.6,abs(fract(v-.5)-.5)/f))*(1.-smoothstep(.28,.62,f));}
 void main(){float h=hf(p),D=distance(p,vec2(eye.x,eye.z));
 float c=max(ln(h*7.5,.62*px)*.82,ln(h*1.5,1.25*px));
@@ -266,7 +287,7 @@ B=mk(`in vec2 a;uniform vec4 ball;uniform float by,hpx;${CAM}void main(){gl_Posi
 vec3 q=n;float A=roll.y,Bb=roll.x;q.yz=mat2(cos(A),-sin(A),sin(A),cos(A))*q.yz;q.xz=mat2(cos(Bb),-sin(Bb),sin(Bb),cos(Bb))*q.xz;
 vec2 s=vec2(atan(q.x,q.z)*2.55,asin(clamp(q.y,-1.,1.))*5.1);s.x*=cos(asin(clamp(q.y,-1.,1.)))*1.;vec2 f=fract(s*1.35)-.5;float dm=smoothstep(.38,.16,length(f));
 float l=clamp(dot(n,normalize(vec3(-.5,.75,.6))),0.,1.);vec3 col=mix(vec3(.62,.68,.7),vec3(1.),pow(l,.8))-dm*.09;o=vec4(col,(1.-smoothstep(1.-e*1.5,1.,r))*ball.w);}`);
-const nx=280,nz=400,v=new Float32Array((nx+1)*(nz+1)*2),ix=new Uint32Array(nx*nz*6);let k=0;
+const nx=PH()?130:280,nz=PH()?210:400,v=new Float32Array((nx+1)*(nz+1)*2),ix=new Uint32Array(nx*nz*6);let k=0;
 for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){const t=j/nz;v[k++]=(i/nx-.5)*46;v[k++]=16-(t*.45+t*t*.55)*104}k=0;
 for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i;ix.set([a,a+1,a+nx+1,a+1,a+nx+2,a+nx+1],k);k+=6}N=k;
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,v,gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
@@ -282,7 +303,7 @@ const s=document.createElement('canvas');s.width=BW;s.height=BH;const sg=s.getCo
 const box=(r)=>{let b=new Float32Array(a.length);for(let y=0;y<BH;y++){let t=0;for(let x=-r;x<BW;x++){if(x+r<BW)t+=a[y*BW+x+r];if(x-r-1>=0)t-=a[y*BW+x-r-1];if(x>=0)b[y*BW+x]=t/(2*r+1)}}a=b;b=new Float32Array(a.length);for(let x=0;x<BW;x++){let t=0;for(let y=-r;y<BH;y++){if(y+r<BH)t+=a[(y+r)*BW+x];if(y-r-1>=0)t-=a[(y-r-1)*BW+x];if(y>=0)b[y*BW+x]=t/(2*r+1)}}a=b};box(8);box(8);box(7);blur=a;
 if(!gl)return;const clampT=()=>{gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)};gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tx[1]);gl.texImage2D(gl.TEXTURE_2D,0,gl.getExtension('OES_texture_float_linear')?gl.R32F:gl.R16F,BW,BH,0,gl.RED,gl.FLOAT,a);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);clampT();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tx[0]);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,gl.RED,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);clampT()}
 /* the same surface in JS, so the ball can feel it */
-const S={na:1,T:0,lift:1,cur:[4,-2,0],cup:[0,-46,0],p:0,y:0};
+let clock=0;const S={na:1,T:0,lift:1,cur:[4,-2,0],cup:[0,-46,0],p:0,y:0};
 function hj(x,z){const T=S.T;let h=.62*Math.sin(.34*x+.9*Math.sin(.19*z+T*.05)+T*.07)*Math.cos(.29*z-T*.06)+.4*Math.sin(.52*x-.41*z+1.3+T*.08)+.17*Math.sin(.95*z+.5*x-T*.09);
 const u=(x-nm[0])/nm[2]+.5,v=(z-nm[1])/nm[3]+.5;if(blur&&u>0&&u<1&&v>0&&v<1){const a=u*BW-.5,b=v*BH-.5,x0=clamp(a|0,0,BW-2),y0=clamp(b|0,0,BH-2),fx=clamp(a-x0),fy=clamp(b-y0),i=y0*BW+x0;h+=(asp<1?.34:1.15)*S.na*lerp(lerp(blur[i],blur[i+1],fx),lerp(blur[i+BW],blur[i+BW+1],fx),fy)}
 let d=(x-S.cup[0])**2+(z-S.cup[1])**2;h*=1-.9*Math.min(S.cup[2],1)*Math.exp(-d*.1);d=(x-S.cur[0])**2+(z-S.cur[1])**2;h+=S.cur[2]*Math.exp(-d*.16);d=(x-S.cup[0])**2+(z-S.cup[1])**2;h-=S.cup[2]*Math.exp(-d*.09);return h*S.lift}
@@ -291,13 +312,29 @@ const ball={x:5,z:-3,vx:0,vz:0,r:.36,a:1,rx:0,rz:0,drop:0};
 /* layout and scroll */
 const el=[...document.querySelectorAll('.card')],idx=$('#idx'),turn=$('#turn'),work=$('#work'),mine=$('#mine'),play=$('#play'),hello=$('#hello'),names=['ZEUS','Go or no-go','OTA','ShelfReady','Intern'];let M={};
 idx.innerHTML=names.map(n=>`<button type="button">${n}</button>`).join('');
-function size(){const nw=cv.clientWidth,nh=cv.clientHeight,na=nw/nh,re=Math.abs(na-asp)>.01;W=nw;Hh=nh;asp=na;const d=Math.min(devicePixelRatio||1,2)*q;cv.width=W*d;cv.height=Hh*d;const t=e=>e.getBoundingClientRect().top+scrollY;M={turn:t(turn),turnH:turn.offsetHeight-Hh,work:t(work),workH:work.offsetHeight-Hh,mine:t(mine),play:t(play),playH:play.offsetHeight-Hh,hello:t(hello)};if(re||!blur){setName();const vh=2*EY*FOV;if(S.y<Hh)Object.assign(ball,asp<1?{x:nm[2]*.22,z:-vh*.33}:{x:nm[2]*.27,z:-vh*.2,vx:0,vz:0});ball.r=asp<1?.3:.36}}
-idx.onclick=e=>{const i=[...idx.children].indexOf(e.target.closest('button'));if(i>=0)scrollTo({top:M.work+M.workH*at(i),behavior:still?'auto':'smooth'})};
+let wasPhone=null;
+function size(){const nw=cv.clientWidth,nh=cv.clientHeight,ph=PH(),d=Math.min(devicePixelRatio||1,2)*q;
+/* on a phone the address bar changes the height mid-scroll; redrawing for that is what flickers, so only a real change counts */
+if(!(ph&&wasPhone&&nw===W&&Math.abs(nh-Hh)<220&&cv.width===Math.round(W*d))){const na=nw/nh,re=Math.abs(na-asp)>.01||!blur;W=nw;Hh=nh;asp=na;cv.width=Math.round(W*d);cv.height=Math.round(Hh*d);if(re){setName();const vh=2*EY*FOV;if(S.y<Hh)Object.assign(ball,asp<1?{x:nm[2]*.22,z:-vh*.33}:{x:nm[2]*.27,z:-vh*.2,vx:0,vz:0});ball.r=asp<1?.42:.36}size.redraw=1}
+const t=e=>e.getBoundingClientRect().top+scrollY,st=e=>e.offsetHeight-e.firstElementChild.offsetHeight;
+M={turn:t(turn),turnH:Math.max(1,st(turn)),work:t(work),workH:Math.max(1,ph?work.offsetHeight:st(work)),mine:t(mine),play:t(play),playH:Math.max(1,ph?play.offsetHeight*.6:st(play)),hello:t(hello)};
+if(ph!==wasPhone){wasPhone=ph;el.forEach(c=>c.removeAttribute('style'));$('#big').removeAttribute('style');draw.w=null}
+if(size.redraw&&size.ready){size.redraw=0;draw(clock+8,0)}}
+const row=$('#cards'),mark=n=>[...idx.children].forEach((b,k)=>{if(k===n){if(!b.hasAttribute('aria-current')){b.setAttribute('aria-current','true');if(PH())idx.scrollTo({left:b.offsetLeft-(idx.clientWidth-b.offsetWidth)/2,behavior:still?'auto':'smooth'})}}else b.removeAttribute('aria-current')});
+row.addEventListener('scroll',()=>{if(PH())mark(clamp(Math.round(row.scrollLeft/(el[1].offsetLeft-el[0].offsetLeft)),0,4))},{passive:true});if(PH())mark(0);
+idx.onclick=e=>{const i=[...idx.children].indexOf(e.target.closest('button'));if(i>=0&&PH())return row.scrollTo({left:el[i].offsetLeft-(row.clientWidth-el[i].offsetWidth)/2,behavior:still?'auto':'smooth'});if(i>=0)scrollTo({top:M.work+M.workH*at(i),behavior:still?'auto':'smooth'})};
 const at=i=>.1+i*.21;                         // where each project rests in the Work scroll
 function step(s){const i=clamp((s-.1)/.21,-1,4),f=Math.floor(i),t=i-f;return s<.1?-1+s/.1:f+ss(.2,.8,t)}
-document.querySelectorAll('header a[href^="#"]').forEach(a=>a.onclick=e=>{const h=a.hash;e.preventDefault();const y=h==='#top'?0:h==='#work'?M.work+M.workH*.1:h==='#mine'?M.mine:h==='#play'?M.play:M.hello;scrollTo({top:y,behavior:still?'auto':'smooth'})});
-el.forEach((c,i)=>c.addEventListener('focusin',()=>{const s=(scrollY-M.work)/M.workH;if(Math.abs(s-at(i))>.09)scrollTo({top:M.work+M.workH*at(i)})}));
-let mx=null,my=0,phantom=0;addEventListener('pointermove',e=>{mx=e.clientX/W*2-1;my=1-e.clientY/Hh*2;phantom=0},{passive:true});
+document.querySelectorAll('header a[href^="#"]').forEach(a=>a.onclick=e=>{const h=a.hash;e.preventDefault();const y=h==='#top'?0:h==='#work'?M.work+(PH()?0:M.workH*.1):h==='#mine'?M.mine:h==='#play'?M.play:M.hello;scrollTo({top:y,behavior:still?'auto':'smooth'})});
+el.forEach((c,i)=>c.addEventListener('focusin',()=>{if(PH())return;const s=(scrollY-M.work)/M.workH;if(Math.abs(s-at(i))>.09)scrollTo({top:M.work+M.workH*at(i)})}));
+let mx=null,my=0,phantom=0;const aimAt=(x,y)=>{mx=x/W*2-1;my=1-y/Hh*2;phantom=0};
+addEventListener('pointermove',e=>aimAt(e.clientX,e.clientY),{passive:true});addEventListener('pointerdown',e=>aimAt(e.clientX,e.clientY),{passive:true});
+addEventListener('touchmove',e=>{const t=e.touches[0];if(t)aimAt(t.clientX,t.clientY)},{passive:true});addEventListener('touchend',()=>{phantom=Math.max(phantom,4.2)},{passive:true});
+const ground=(x,y)=>{const nx=x/W*2-1,ny=1-y/Hh*2,dy=-Math.sin(E.a)+Math.cos(E.a)*ny/E.f,dz=-Math.cos(E.a)-Math.sin(E.a)*ny/E.f,k=(E.eye[1]-.4)/-dy;return [E.eye[0]+nx*asp/E.f*k,E.eye[2]+dz*k]};
+const grab=$('#grab');let held=null;
+grab.onpointerdown=e=>{try{grab.setPointerCapture(e.pointerId)}catch(_){}held={t:performance.now()};grab.classList.add('on');ball.vx=ball.vz=0};
+grab.onpointermove=e=>{if(!held)return;const [x,z]=ground(e.clientX,e.clientY),t=performance.now(),d=Math.max(8,t-held.t)/1000;held.t=t;const c=v=>clamp(v,-16,16);ball.vx=lerp(ball.vx,c((x-ball.x)/d),.45);ball.vz=lerp(ball.vz,c((z-ball.z)/d),.45);ball.rx-=(x-ball.x)/ball.r;ball.rz+=(z-ball.z)/ball.r;ball.x=x;ball.z=z};
+grab.onpointerup=grab.onpointercancel=()=>{if(held&&performance.now()-held.t>90)ball.vx=ball.vz=0;held=null;grab.classList.remove('on')};
 const E={eye:[0,EY,0],a:Math.PI/2,f:1/FOV};
 function camera(y){const t=ss(0,1,(y-M.turn+Hh*.75)/(M.turnH+Hh*.35)),w=clamp((y-M.work)/M.workH),end=ss(M.hello-Hh*1.05,M.hello-Hh*.12,y),pl=clamp((y-M.play)/M.playH);
 let a=lerp(Math.PI/2,.2,t),ey=lerp(EY,2.5,t),ez=lerp(0,10.5,Math.sin(t*Math.PI/2))-ss(M.turn+M.turnH*.5,M.work,y)*9-w*19,f=lerp(1/FOV,1.55,t);
@@ -305,12 +342,12 @@ if(y>M.mine){a=lerp(.25,Math.PI/2,end);ey=lerp(3.1,12,end);ez=lerp(-29-pl*7,-46,
 function draw(now,dt){const y=S.y,k=camera(y);S.T=now;S.na=(1-ss(.05,.36,k.t));S.lift=lerp(.86,1.35,k.t)*lerp(1,.8,k.end);S.cup=[asp<1?0:3.4,asp<1?-47.5:-47.6,1.15*k.end];
 /* cursor pushes a hill up under itself */
 const dir=[0,-Math.sin(E.a),-Math.cos(E.a)],up=[0,Math.cos(E.a),-Math.sin(E.a)];phantom+=dt;let tx,tz,ta;const live=mx!==null&&phantom<6;
-if(live){const d=[mx*asp/E.f,dir[1]+up[1]*my/E.f,dir[2]+up[2]*my/E.f],s=d[1]<-.02?-E.eye[1]/d[1]:40;tx=E.eye[0]+d[0]*s;tz=E.eye[2]+d[2]*s;ta=k.end>.5?1.1:lerp(1.5,.9,k.t)}else{tx=Math.sin(now*.33)*6*Math.min(asp,1.4);tz=E.eye[2]+Math.cos(now*.27)*2.6-k.t*7;ta=.75}
+if(live){const d=[mx*asp/E.f,dir[1]+up[1]*my/E.f,dir[2]+up[2]*my/E.f],s=d[1]<-.02?-E.eye[1]/d[1]:40;tx=E.eye[0]+d[0]*s;tz=E.eye[2]+d[2]*s;ta=held?0:k.end>.5?1.1:lerp(asp<1?1.9:1.5,.9,k.t)}else{tx=Math.sin(now*.33)*6*Math.min(asp,1.4);tz=E.eye[2]+Math.cos(now*.27)*2.6-k.t*7;ta=.75}
 const e=1-Math.exp(-dt*6);S.cur[0]+=(tx-S.cur[0])*e;S.cur[1]+=(tz-S.cur[1])*e;S.cur[2]+=(ta-S.cur[2])*e*.6;
 /* ball rolls downhill */
 const vh=2*EY*FOV,lx=vh*asp*.5-.9,top=k.end>.4;
 if(top&&ball.z>-30){Object.assign(ball,{x:S.cup[0]-2.6,z:S.cup[1]-2.4,vx:0,vz:0,drop:0,a:0})}if(!top&&ball.z<-30)Object.assign(ball,{x:4,z:-3,vx:0,vz:0,drop:0,a:0});ball.a=Math.min(1,ball.a+dt*2);
-for(let i=0;i<3&&dt;i++){const d=dt/3,g=.05,gx=(hj(ball.x+g,ball.z)-hj(ball.x-g,ball.z))/(2*g),gz=(hj(ball.x,ball.z+g)-hj(ball.x,ball.z-g))/(2*g);ball.vx-=gx*7*d;ball.vz-=gz*7*d;const fr=Math.exp(-d*1.15);if(top&&!ball.drop){ball.vx+=(S.cup[0]-ball.x)*1.3*d;ball.vz+=(S.cup[1]-ball.z)*1.3*d}ball.vx*=fr;ball.vz*=fr;
+for(let i=0;i<3&&dt&&!held;i++){const d=dt/3,g=.05,gx=(hj(ball.x+g,ball.z)-hj(ball.x-g,ball.z))/(2*g),gz=(hj(ball.x,ball.z+g)-hj(ball.x,ball.z-g))/(2*g);ball.vx-=gx*7*d;ball.vz-=gz*7*d;const fr=Math.exp(-d*1.15);if(top&&!ball.drop){ball.vx+=(S.cup[0]-ball.x)*1.3*d;ball.vz+=(S.cup[1]-ball.z)*1.3*d}ball.vx*=fr;ball.vz*=fr;
 if(!top){if(Math.abs(ball.x)>lx)ball.vx-=(ball.x-Math.sign(ball.x)*lx)*22*d;const zt=-vh*.5+1.5,zb=vh*.5-2.6;if(ball.z<zt)ball.vz+=(zt-ball.z)*22*d;if(ball.z>zb)ball.vz-=(ball.z-zb)*22*d}
 else{const q=Math.hypot(ball.x-S.cup[0],ball.z-S.cup[1]);if(q<.34||ball.drop){ball.drop=Math.min(1,ball.drop+d*4);ball.vx=(S.cup[0]-ball.x)*6;ball.vz=(S.cup[1]-ball.z)*6}}
 ball.x+=ball.vx*d;ball.z+=ball.vz*d;ball.rx-=ball.vx*d/ball.r;ball.rz+=ball.vz*d/ball.r}
@@ -320,19 +357,21 @@ set(G);const u=G.u;gl.uniform1i(u.name,0);gl.uniform1i(u.soft,1);gl.uniform1f(u.
 const sw=ss(M.turn+M.turnH*.42,M.turn+M.turnH*.8,y);gl.uniform1f(u.grid,y>M.mine||!(sw>0)?0:1);gl.uniform1f(u.sweep,lerp(14,-90,sw*sw));
 gl.drawElements(gl.TRIANGLES,N,gl.UNSIGNED_INT,0);
 set(B);gl.uniform1f(B.u.by,hj(ball.x,ball.z)-ball.drop*.7);gl.uniform1f(B.u.hpx,cv.height);gl.uniform2f(B.u.roll,ball.rx,ball.rz);gl.drawArrays(gl.POINTS,0,1)}
-if(y>M.play-Hh&&y<M.hello+Hh)orbit(clamp((y-M.play)/M.playH));
+if(y>M.play-Hh&&y<M.hello+Hh){if(PH()){const f=swipe.scrollLeft/Math.max(1,swipe.clientWidth);orbit(f,1)}else orbit(clamp((y-M.play)/M.playH),0)}
+/* keep the handle on the ball */
+{const on=y<Hh*.45;if(on){const v=[ball.x-E.eye[0],hj(ball.x,ball.z)+ball.r-E.eye[1],ball.z-E.eye[2]],z=v[1]*dir[1]+v[2]*dir[2],px=(v[0]*E.f/asp/z*.5+.5)*W,py=(.5-(v[1]*up[1]+v[2]*up[2])*E.f/z*.5)*Hh;grab.style.transform=`translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0)`}if(on!==draw.g){draw.g=on;grab.style.visibility=on?'visible':'hidden'}}
 /* words */
 $('#hint').style.opacity=y>Hh*.35?0:1;
 const tt=(y-M.turn)/M.turnH,rd=ss(-.08,.08,tt)*(1-ss(.36,.5,tt)),bd=ss(.52,.66,tt)*(1-ss(.98,1.12,tt));
 const side=(e,o,x)=>{e.style.opacity=o.toFixed(3);e.style.visibility=o>.01?'visible':'hidden';e.style.transform=still?'':`translate3d(${x.toFixed(1)}px,0,0)`};side($('#read'),rd,(tt<.2?-(1-ss(-.08,.08,tt))*120:-ss(.36,.5,tt)*160));side($('#build'),bd,(tt<.8?(1-ss(.52,.66,tt))*160:ss(.98,1.12,tt)*-60));
-if(y>M.work-Hh&&y<M.mine+Hh){const s=clamp((y-M.work)/M.workH),i=step(s),tall=asp<1;$('#big').style.transform=`scale(${(1+s*.2).toFixed(4)})`;
+if(!PH()&&y>M.work-Hh&&y<M.mine+Hh){const s=clamp((y-M.work)/M.workH),i=step(s),tall=asp<1;if(s!==draw.w){draw.w=s;$('#big').style.transform=`scale(${(1+s*.2).toFixed(4)})`;
 el.forEach((c,n)=>{const d=n-i;let o,tr;if(d>0){o=1-ss(1.6,2.4,d);const sx=(n%2?1:-1)*(tall?90:330)*Math.min(d,1.6);tr=`translate3d(${sx.toFixed(1)}px,${(-34*d).toFixed(1)}px,${(-1500*d).toFixed(1)}px) rotateY(${((n%2?-1:1)*Math.min(d,1)*26).toFixed(2)}deg)`}else{const g=-d;o=1-ss(.45,.95,g);tr=`translate3d(${((n%2?1:-1)*g*(tall?500:1100)).toFixed(1)}px,${(g*70).toFixed(1)}px,${(g*560).toFixed(1)}px) rotateY(${((n%2?-1:1)*g*38).toFixed(2)}deg)`}
 if(still){o=Math.abs(d)<.5?1:0;tr=''}c.style.visibility=o>.01?'visible':'hidden';c.style.opacity=o.toFixed(3);c.style.transform=Math.abs(d)<.001?'none':tr;c.style.zIndex=10-Math.round(Math.abs(d)*3);c.style.pointerEvents=Math.abs(d)<.12?'auto':'none'});
-idx.style.opacity=ss(.04,.1,s);const cur=clamp(Math.round(i),0,4);[...idx.children].forEach((b,n)=>n===cur?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}}
-let last=0,slow=0,seen=0,clock=0;
+idx.style.opacity=ss(.04,.1,s);const cur=clamp(Math.round(i),0,4);mark(cur)}}}
+let last=0,slow=0,seen=0;
 function tick(t){requestAnimationFrame(tick);if(document.hidden||window.__still){last=t;return}const ms=t-last;last=t;const dt=Math.min(ms/1000,.04);if(!still)clock+=dt;const ty=scrollY;S.y=still?ty:S.y+(ty-S.y)*(1-Math.exp(-dt*13));if(Math.abs(ty-S.y)<.2)S.y=ty;draw(clock+8,still?0:dt);
 if(ms<120&&++seen>60){slow=slow?slow*.97+ms*.03:ms;if(slow>34&&q>.75&&seen>240){q-=.125;seen=0;slow=0;size()}}}
-document.fonts.load('80px Wide').catch(()=>{}).then(()=>{size();new ResizeObserver(size).observe(cv);new ResizeObserver(size).observe(document.body);window.__g={draw,S,ball,M:()=>M,at};S.y=scrollY;draw(8,.016);requestAnimationFrame(tick);R.classList.add('on')});
+document.fonts.load('80px Wide').catch(()=>{}).then(()=>{size();size.ready=1;new ResizeObserver(size).observe(cv);new ResizeObserver(size).observe(document.body);window.__g={draw,S,ball,M:()=>M,at};S.y=scrollY;draw(8,.016);requestAnimationFrame(tick);R.classList.add('on')});
 }
 </script>
 </body>
